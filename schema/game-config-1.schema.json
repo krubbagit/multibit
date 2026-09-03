@@ -1,0 +1,692 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:multibit:game-config:1",
+  "title": "MultiBit game config",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "urn:multibit:game-config:1",
+      "description": "Document identity. A URN, not a retrievable location."
+    },
+    "specVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Per-file document version. A reader that recognises formatVersion but sees a HIGHER specVersion MUST accept the file and skip constructs it does not recognise. A bump is additive only."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExportTag"
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExportComponent"
+      }
+    },
+    "ui": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExportUiElement"
+      }
+    },
+    "ext": {
+      "type": "object",
+      "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+    }
+  },
+  "required": [
+    "$schema",
+    "specVersion",
+    "tags",
+    "components",
+    "ui"
+  ],
+  "$defs": {
+    "ExportAttribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "tag": {
+          "type": "string"
+        },
+        "value": {
+          "type": "integer"
+        },
+        "percent": {
+          "type": "boolean"
+        },
+        "style": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "sourceTag": {
+          "type": "string"
+        },
+        "affectsTag": {
+          "type": "string"
+        },
+        "inputComponent": {
+          "type": "string"
+        },
+        "outputComponent": {
+          "type": "string"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "value",
+        "percent",
+        "style",
+        "max"
+      ]
+    },
+    "ExportAttributeGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attribute": {
+          "type": "string"
+        },
+        "value": {
+          "type": "integer"
+        },
+        "operator": {
+          "type": "string"
+        }
+      }
+    },
+    "ExportAudioRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "type": "string"
+        },
+        "volume": {
+          "type": "integer"
+        }
+      }
+    },
+    "ExportComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/ResourceType"
+        },
+        "unique": {
+          "type": "boolean"
+        },
+        "iconAsset": {
+          "type": "string"
+        },
+        "thumbAsset": {
+          "type": "string"
+        },
+        "audio": {
+          "$ref": "#/$defs/ExportAudioRef"
+        },
+        "chapter": {
+          "type": "string"
+        },
+        "tips": true,
+        "scene": true,
+        "inventorySpace": {
+          "type": "integer"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExportAttribute"
+          }
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExportComponentLevel"
+          }
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "type",
+        "unique",
+        "attributes",
+        "levels"
+      ]
+    },
+    "ExportComponentLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "level": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "requiresUnlock": {
+          "type": "boolean"
+        },
+        "cap": {
+          "type": "integer"
+        },
+        "iconAsset": {
+          "type": "string"
+        },
+        "backgroundAsset": {
+          "type": "string"
+        },
+        "audio": {
+          "$ref": "#/$defs/ExportAudioRef"
+        },
+        "art": {
+          "$ref": "#/$defs/ExportLevelArt"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExportAttribute"
+          }
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExportInventorySlot"
+          }
+        },
+        "workflows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExportWorkflow"
+          }
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "level",
+        "requiresUnlock",
+        "cap",
+        "art",
+        "attributes",
+        "slots",
+        "workflows"
+      ]
+    },
+    "ExportDuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seconds": {
+          "type": "integer"
+        },
+        "turns": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seconds",
+        "turns"
+      ]
+    },
+    "ExportInventorySlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "tag": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "count"
+      ]
+    },
+    "ExportLevelArt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "iconPrompt": {
+          "type": "string"
+        },
+        "backgroundPrompt": {
+          "type": "string"
+        },
+        "iconSource": {
+          "$ref": "#/$defs/ResourceImgSource"
+        },
+        "backgroundSource": {
+          "$ref": "#/$defs/ResourceImgSource"
+        }
+      },
+      "required": [
+        "iconSource",
+        "backgroundSource"
+      ]
+    },
+    "ExportTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "role": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/TagType"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "type"
+      ]
+    },
+    "ExportUiElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "type": {
+          "$ref": "#/$defs/UiElementType"
+        },
+        "component": {
+          "type": "string"
+        },
+        "iconAsset": {
+          "type": "string"
+        },
+        "anchor": {
+          "$ref": "#/$defs/UiLocationType"
+        },
+        "scale": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "integer"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "type",
+        "anchor",
+        "scale"
+      ]
+    },
+    "ExportWorkflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/WorkflowType"
+        },
+        "duration": {
+          "$ref": "#/$defs/ExportDuration"
+        },
+        "cooldown": {
+          "type": "integer"
+        },
+        "systemTrigger": {
+          "$ref": "#/$defs/SysTriggerType"
+        },
+        "requires": {
+          "$ref": "#/$defs/ExportAttributeGate"
+        },
+        "autoExecute": {
+          "type": "boolean"
+        },
+        "autoAward": {
+          "type": "boolean"
+        },
+        "autoComplete": {
+          "type": "boolean"
+        },
+        "handles": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "audio": {
+          "$ref": "#/$defs/ExportAudioRef"
+        },
+        "specs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExportWorkflowSpec"
+          }
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "type",
+        "duration",
+        "cooldown",
+        "systemTrigger",
+        "autoExecute",
+        "autoComplete",
+        "specs"
+      ]
+    },
+    "ExportWorkflowSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "role": {
+          "$ref": "#/$defs/SpecType"
+        },
+        "component": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "attribute": {
+          "type": "string"
+        },
+        "value": {
+          "type": "integer"
+        },
+        "operator": {
+          "type": "string"
+        },
+        "consumed": {
+          "type": "boolean"
+        },
+        "inventoryScope": {
+          "$ref": "#/$defs/WhichInventory"
+        },
+        "specificInventory": {
+          "type": "boolean"
+        },
+        "chance": {
+          "type": "number"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "scaleFrom": {
+          "type": "string"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "role",
+        "consumed",
+        "inventoryScope",
+        "specificInventory"
+      ]
+    },
+    "ResourceImgSource": {
+      "type": "string",
+      "enum": [
+        "Unset",
+        "Uploaded",
+        "Generated"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    },
+    "ResourceType": {
+      "type": "string",
+      "enum": [
+        "Tracking",
+        "Currency",
+        "Factory",
+        "Gear",
+        "Skill",
+        "Level",
+        "LootBox",
+        "Character",
+        "Npc",
+        "Enemy",
+        "Recipe",
+        "Achievement",
+        "Harvestable",
+        "Location",
+        "Quest",
+        "Collectible",
+        "Lore",
+        "Research",
+        "CharacterClass",
+        "Powerup",
+        "Material",
+        "Token",
+        "Chest",
+        "Interactable",
+        "Navigation",
+        "MenuTravel",
+        "MenuJournal",
+        "MenuPlayerIcon",
+        "MenuPlayerInventory",
+        "MenuShop",
+        "MenuCrafting",
+        "Hours"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    },
+    "SpecType": {
+      "type": "string",
+      "enum": [
+        "InputResource",
+        "ReqSkill",
+        "ReqResearch",
+        "ReqGearAttr",
+        "ReqCharAttr",
+        "OutputResource",
+        "OutputResourceOnDeath",
+        "ConvertInToOutput",
+        "ModTargetAttr",
+        "ModGearAttr",
+        "ModCharAttr",
+        "ModSkillAttr",
+        "ModLocationAttr",
+        "EventTrigger",
+        "SendTo",
+        "OptionalInputResource",
+        "DestroySelf",
+        "OutputResourceWeighted",
+        "RscConditionalOutput"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    },
+    "SysTriggerType": {
+      "type": "string",
+      "enum": [
+        "None",
+        "EitherEarn",
+        "LocationEarn",
+        "PlayerEarned",
+        "ResourceDestroyed"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    },
+    "TagType": {
+      "type": "string",
+      "enum": [
+        "GameComponent",
+        "Media",
+        "Admin"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    },
+    "UiElementType": {
+      "type": "string",
+      "enum": [
+        "PlayerInventoryItem",
+        "LocationInventoryItem",
+        "PlayerInventory",
+        "LocationInventory",
+        "Shop",
+        "Travel",
+        "Journal",
+        "Characters",
+        "PlayerIcon",
+        "PlayerInventoryItemLabeled",
+        "LocationInventoryItemLabeled",
+        "NextTurn",
+        "Menu",
+        "PlayerCrafting"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    },
+    "UiLocationType": {
+      "type": "string",
+      "enum": [
+        "TopLeft",
+        "TopCenter",
+        "TopRight",
+        "MiddleLeft",
+        "MiddleRight",
+        "BottomLeft",
+        "BottomCenter",
+        "BottomRight"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    },
+    "WhichInventory": {
+      "type": "string",
+      "enum": [
+        "Default",
+        "Player",
+        "Location",
+        "BothLocationFirst",
+        "BothPlayerFirst"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    },
+    "WorkflowType": {
+      "type": "string",
+      "enum": [
+        "Pickup",
+        "Open",
+        "Buy",
+        "Craft",
+        "Produce",
+        "Modify",
+        "Sell",
+        "Harvest",
+        "Travel",
+        "Manage",
+        "Build",
+        "Drop",
+        "Complete",
+        "Learn",
+        "Research",
+        "Upgrade",
+        "Destroy",
+        "PlayStory",
+        "Fire",
+        "Hire",
+        "HandleEvent",
+        "ProcessAwards",
+        "Agro",
+        "EnemyDefeated",
+        "PlayerDefeated",
+        "CombatMove",
+        "Flee"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "urn:multibit:game:1",
+  "specVersion": 1,
+  "key": "minimal-000000a1",
+  "name": "Minimal",
+  "turn": {
+    "mode": "realTime",
+    "hoursPerTurn": 1,
+    "secondsPerHour": 1.00
+  },
+  "theme": {},
+  "art": {},
+  "ui": {
+    "anchors": {
+      "topLeft": false,
+      "topCenter": false,
+      "topRight": false,
+      "middleLeft": false,
+      "middleRight": false,
+      "bottomLeft": false,
+      "bottomCenter": false,
+      "bottomRight": false
+    },
+    "menus": {
+      "buy": false,
+      "sell": false,
+      "build": false,
+      "quests": false,
+      "research": false,
+      "achievements": false,
+      "collectibles": false,
+      "lore": false,
+      "inventory": false,
+      "crafting": false,
+      "stats": false,
+      "skills": false
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "urn:multibit:game-bundle:1",
+  "formatVersion": 1,
+  "game": {
+    "key": "minimal-000000a1",
+    "name": "Minimal"
+  },
+  "files": {
+    "assets.json": {
+      "spec": "urn:multibit:game-assets:1",
+      "specVersion": 1,
+      "sha256": "5ba1a12776d4df54b55c23bcda4ef88a46af89a54e252ae46b45971a1bd2561e"
+    },
+    "config.json": {
+      "spec": "urn:multibit:game-config:1",
+      "specVersion": 1,
+      "sha256": "3d8a0da43b4b6119b56fded875054d67e17ce8cf015b1a9dc6eedb93113e8a8a"
+    },
+    "game.json": {
+      "spec": "urn:multibit:game:1",
+      "specVersion": 1,
+      "sha256": "b98a3c468437a6e73794430dd6685ef3316b34afe657459d27487a6458a1d474"
+    },
+    "stories.json": {
+      "spec": "urn:multibit:game-stories:1",
+      "specVersion": 1,
+      "sha256": "d1ef086c9779fb9e4d0a6694c844639b8b9f7c9e6f695dbd688bb714dd41d802"
+    },
+    "world.json": {
+      "spec": "urn:multibit:game-world:1",
+      "specVersion": 1,
+      "sha256": "1d670cc2e67e08068aa780c873328cdac672c81646c2d07dd9feb0d40c0efbab"
+    }
+  },
+  "provenance": {
+    "generatedAt": "2026-01-01T00:00:00Z",
+    "generator": "WorkshopAPI/1.0",
+    "sourceGameKey": "minimal-000000a1"
+  },
+  "warnings": []
+}

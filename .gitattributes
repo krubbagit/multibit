@@ -1,0 +1,8 @@
+# The specification makes LF normative (spec/game-bundle-v1.md section 3), and the JSON
+# Schemas are HASH-GUARDED against the types that generate them. A checkout that rewrote
+# line endings would change every hash for every implementer who vendors these files.
+* text=auto eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+LICENSE         text eol=lf
+LICENSE-SCHEMAS text eol=lf

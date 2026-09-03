@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:multibit:game:1",
+  "title": "MultiBit game",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "urn:multibit:game:1",
+      "description": "Document identity. A URN, not a retrievable location."
+    },
+    "specVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Per-file document version. A reader that recognises formatVersion but sees a HIGHER specVersion MUST accept the file and skip constructs it does not recognise. A bump is additive only."
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+      "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "coverAsset": {
+      "type": "string"
+    },
+    "turn": {
+      "$ref": "#/$defs/ExportTurn"
+    },
+    "player": {
+      "$ref": "#/$defs/ExportPlayer"
+    },
+    "theme": {
+      "$ref": "#/$defs/ExportTheme"
+    },
+    "art": {
+      "$ref": "#/$defs/ExportArt"
+    },
+    "ui": {
+      "$ref": "#/$defs/ExportUi"
+    },
+    "ext": {
+      "type": "object",
+      "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+    }
+  },
+  "required": [
+    "$schema",
+    "specVersion",
+    "key",
+    "name",
+    "turn",
+    "theme",
+    "art",
+    "ui"
+  ],
+  "$defs": {
+    "ExportArt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "iconStyle": {
+          "type": "string"
+        },
+        "backgroundStyle": {
+          "type": "string"
+        },
+        "voiceStyle": {
+          "type": "string"
+        }
+      }
+    },
+    "ExportAudioRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "type": "string"
+        },
+        "volume": {
+          "type": "integer"
+        }
+      }
+    },
+    "ExportPlayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "type": "string"
+        }
+      }
+    },
+    "ExportTheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cssVars": {
+          "type": "string"
+        },
+        "fontAsset": {
+          "type": "string"
+        }
+      }
+    },
+    "ExportTurn": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "hoursPerTurn": {
+          "type": "integer"
+        },
+        "secondsPerHour": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "mode",
+        "hoursPerTurn",
+        "secondsPerHour"
+      ]
+    },
+    "ExportUi": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "anchors": {
+          "$ref": "#/$defs/ExportUiAnchors"
+        },
+        "menus": {
+          "$ref": "#/$defs/ExportUiMenus"
+        },
+        "menuAudio": {
+          "$ref": "#/$defs/ExportAudioRef"
+        },
+        "charsPerSecond": {
+          "type": "number"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "anchors",
+        "menus"
+      ]
+    },
+    "ExportUiAnchors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "topLeft": {
+          "type": "boolean"
+        },
+        "topCenter": {
+          "type": "boolean"
+        },
+        "topRight": {
+          "type": "boolean"
+        },
+        "middleLeft": {
+          "type": "boolean"
+        },
+        "middleRight": {
+          "type": "boolean"
+        },
+        "bottomLeft": {
+          "type": "boolean"
+        },
+        "bottomCenter": {
+          "type": "boolean"
+        },
+        "bottomRight": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "topLeft",
+        "topCenter",
+        "topRight",
+        "middleLeft",
+        "middleRight",
+        "bottomLeft",
+        "bottomCenter",
+        "bottomRight"
+      ]
+    },
+    "ExportUiMenus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "buy": {
+          "type": "boolean"
+        },
+        "sell": {
+          "type": "boolean"
+        },
+        "build": {
+          "type": "boolean"
+        },
+        "quests": {
+          "type": "boolean"
+        },
+        "research": {
+          "type": "boolean"
+        },
+        "achievements": {
+          "type": "boolean"
+        },
+        "collectibles": {
+          "type": "boolean"
+        },
+        "lore": {
+          "type": "boolean"
+        },
+        "inventory": {
+          "type": "boolean"
+        },
+        "crafting": {
+          "type": "boolean"
+        },
+        "stats": {
+          "type": "boolean"
+        },
+        "skills": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "buy",
+        "sell",
+        "build",
+        "quests",
+        "research",
+        "achievements",
+        "collectibles",
+        "lore",
+        "inventory",
+        "crafting",
+        "stats",
+        "skills"
+      ]
+    }
+  }
+}

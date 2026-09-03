@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:multibit:game-bundle:1",
+  "title": "MultiBit game bundle manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "urn:multibit:game-bundle:1",
+      "description": "Document identity. A URN, not a retrievable location."
+    },
+    "formatVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Bundle layout version. A reader that does not recognise this value MUST reject the bundle."
+    },
+    "game": {
+      "$ref": "#/$defs/ExportManifestGame"
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/ExportManifestFile"
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/ExportProvenance"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExportWarning"
+      }
+    },
+    "ext": {
+      "type": "object",
+      "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+    }
+  },
+  "required": [
+    "$schema",
+    "formatVersion",
+    "game",
+    "files",
+    "provenance",
+    "warnings"
+  ],
+  "$defs": {
+    "ExportManifestFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spec": {
+          "type": "string"
+        },
+        "specVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Per-file document version. A reader that recognises formatVersion but sees a HIGHER specVersion MUST accept the file and skip constructs it does not recognise. A bump is additive only."
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "spec",
+        "specVersion",
+        "sha256"
+      ]
+    },
+    "ExportManifestGame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "name"
+      ]
+    },
+    "ExportProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generatedAt": {
+          "type": "string"
+        },
+        "generator": {
+          "type": "string"
+        },
+        "sourceGameKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "generatedAt",
+        "generator",
+        "sourceGameKey"
+      ]
+    },
+    "ExportWarning": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "count",
+        "message",
+        "detail"
+      ]
+    }
+  }
+}

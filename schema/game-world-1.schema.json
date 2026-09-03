@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:multibit:game-world:1",
+  "title": "MultiBit game world",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "urn:multibit:game-world:1",
+      "description": "Document identity. A URN, not a retrievable location."
+    },
+    "specVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Per-file document version. A reader that recognises formatVersion but sees a HIGHER specVersion MUST accept the file and skip constructs it does not recognise. A bump is additive only."
+    },
+    "maps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExportMap"
+      }
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExportPlacement"
+      }
+    },
+    "ext": {
+      "type": "object",
+      "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+    }
+  },
+  "required": [
+    "$schema",
+    "specVersion",
+    "maps",
+    "placements"
+  ],
+  "$defs": {
+    "ExportMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "parentMap": {
+          "type": "string"
+        },
+        "backgroundAsset": {
+          "type": "string"
+        },
+        "nodeStyle": {
+          "type": "string"
+        },
+        "fog": {
+          "type": "boolean"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExportNode"
+          }
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "fog",
+        "nodes"
+      ]
+    },
+    "ExportNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "type": {
+          "$ref": "#/$defs/NodeType"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "component": {
+          "type": "string"
+        },
+        "iconAsset": {
+          "type": "string"
+        },
+        "hideIcon": {
+          "type": "boolean"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "type",
+        "x",
+        "y",
+        "hideIcon"
+      ]
+    },
+    "ExportPlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "component": {
+          "type": "string"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "inShop": {
+          "type": "boolean"
+        },
+        "uiGroup": {
+          "type": "string"
+        },
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "scale": {
+          "type": "number"
+        },
+        "node": {
+          "type": "string"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "quantity",
+        "inShop"
+      ]
+    },
+    "NodeType": {
+      "type": "string",
+      "enum": [
+        "Random",
+        "Specific",
+        "RandomOfType"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    }
+  }
+}

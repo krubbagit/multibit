@@ -1,0 +1,32 @@
+{
+  "$schema": "urn:multibit:game-config:1",
+  "specVersion": 1,
+  "tags": [],
+  "components": [
+    {
+      "key": "pebble-000000b1",
+      "name": "Pebble",
+      "type": "Material",
+      "unique": false,
+      "chapter": "1 - Start",
+      "attributes": [],
+      "levels": [
+        {
+          "key": "pebble-000000b1.l1",
+          "level": 1,
+          "name": "Pebble",
+          "requiresUnlock": false,
+          "cap": 0,
+          "art": {
+            "iconSource": "Unset",
+            "backgroundSource": "Unset"
+          },
+          "attributes": [],
+          "slots": [],
+          "workflows": []
+        }
+      ]
+    }
+  ],
+  "ui": []
+}

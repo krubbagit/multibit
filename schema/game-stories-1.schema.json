@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:multibit:game-stories:1",
+  "title": "MultiBit game stories",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "urn:multibit:game-stories:1",
+      "description": "Document identity. A URN, not a retrievable location."
+    },
+    "specVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Per-file document version. A reader that recognises formatVersion but sees a HIGHER specVersion MUST accept the file and skip constructs it does not recognise. A bump is additive only."
+    },
+    "stories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExportStory"
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExportStoryBinding"
+      }
+    },
+    "ext": {
+      "type": "object",
+      "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+    }
+  },
+  "required": [
+    "$schema",
+    "specVersion",
+    "stories",
+    "bindings"
+  ],
+  "$defs": {
+    "ExportStory": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "component": {
+          "type": "string"
+        },
+        "doc": true,
+        "playback": {
+          "$ref": "#/$defs/ExportStoryPlayback"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key",
+        "playback"
+      ]
+    },
+    "ExportStoryBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Entity key. Unique across the whole bundle. Identity within one bundle only: an importer mints its own keys, so a key never survives an import."
+        },
+        "location": {
+          "type": "string"
+        },
+        "story": {
+          "type": "string"
+        },
+        "autoPlay": {
+          "type": "boolean"
+        },
+        "sort": {
+          "type": "integer"
+        },
+        "ext": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "key"
+      ]
+    },
+    "ExportStoryLoop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/StoryLoopMode"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "ExportStoryPlayback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "aspectRatio": {
+          "type": "number"
+        },
+        "maxWidth": {
+          "type": "integer"
+        },
+        "blockTaps": {
+          "type": "boolean"
+        },
+        "addBackground": {
+          "type": "boolean"
+        },
+        "maxShows": {
+          "type": "integer"
+        },
+        "hideSkip": {
+          "type": "boolean"
+        },
+        "hideTimeline": {
+          "type": "boolean"
+        },
+        "overlayBackground": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "integer"
+        },
+        "sceneAnchored": {
+          "type": "boolean"
+        },
+        "loop": {
+          "$ref": "#/$defs/ExportStoryLoop"
+        },
+        "exclusive": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "loop"
+      ]
+    },
+    "StoryLoopMode": {
+      "type": "string",
+      "enum": [
+        "Off",
+        "Infinite",
+        "Count"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
+    }
+  }
+}
