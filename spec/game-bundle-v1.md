@@ -378,9 +378,11 @@ stacks vertically. There is no middle-centre region.
 `ui.menus` is twelve booleans naming which menus the game offers: `buy`, `sell`, `build`, `quests`,
 `research`, `achievements`, `collectibles`, `lore`, `inventory`, `crafting`, `stats`, `skills`.
 
-`ui.menuAudio` is `{ asset, volume }`; `ui.charsPerSecond` is a text-reveal rate. `ui.ext` is the
-one `ext` in the format that is guaranteed to survive a round trip through the reference
-implementation (§9).
+`ui.menuAudio` is `{ asset, volume }`; `ui.charsPerSecond` is a text-reveal rate.
+`ui.constructionAsset` is an optional asset key: one picture for the whole game, shown in place of a
+component while it is being built. When it is absent, a player shows the component's own art.
+`ui.ext` is the one `ext` in the format that is guaranteed to survive a round trip through the
+reference implementation (§9).
 
 **Note what is absent.** `game.json` carries no tenancy, ownership, audit, pricing, publication or
 status fields, and neither does anything else in a bundle. That is rule V-4 (§10.2), and it is a
