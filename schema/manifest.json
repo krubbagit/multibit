@@ -2,11 +2,11 @@
   "generatedBy": "WorkshopAPI.Tests BundleSchemaGenerator",
   "note": "Generated from the Export* DTOs (ADR-OSS-8). Do not hand-edit: BundleSchemaGuardTests regenerates these files and fails on any drift. Regenerate with UPDATE_SCHEMAS=1.",
   "files": {
-    "game-1.schema.json": "504c4c53ff4cac1f008fbe3fdd788952225f3d480e29f13aa6c0445ac5a5a76d",
+    "game-1.schema.json": "eeb9be92554c0c7c887b88d3eb915c03214fca87bb625289034abbf3f80859ba",
     "game-assets-1.schema.json": "d5e01e42f3c8ebdf19481c9908ca0562e31505236a05987fa2be755fad806dd8",
-    "game-bundle-1.schema.json": "d2a39168bf3ed3ceacf2856a6a2e08a53d869dfffc2f4f79c78f1f3cf31f6c96",
-    "game-config-1.schema.json": "40425e5950eddb270a289a18a0d153691837f59bcf6af1fb736cb2945e80ce1a",
-    "game-stories-1.schema.json": "1eeb60a50f2a5186c651fa687dd26597c2f4479e84f85d495174200153c0f495",
-    "game-world-1.schema.json": "6f8a41faa4c00c771c22ab3ff5c0ee43bc531766c76b8273cd0247eef1de2c58"
+    "game-bundle-1.schema.json": "555c7bede5c22d3576dc2491e7d89276d00566a424d63baf531e23021375c788",
+    "game-config-1.schema.json": "1da8488c65f728f79862bde5aec8f0369f55d5f5dba2d68c61508265188d2fb5",
+    "game-stories-1.schema.json": "f41461924b8c6cebbb9753c40c4c769e460ab6bf70e6f029890430da7a2c5b8e",
+    "game-world-1.schema.json": "f0ca9fe1052a0dc7250382c737b6e10e68cfb8faeaa40024944cd0ad009fbce2"
   }
 }

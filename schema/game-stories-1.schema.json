@@ -149,6 +149,16 @@
         },
         "exclusive": {
           "type": "boolean"
+        },
+        "stageFit": {
+          "type": "integer"
+        },
+        "hideComponents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8
         }
       },
       "required": [

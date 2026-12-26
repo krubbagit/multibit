@@ -12,8 +12,11 @@
     },
     "formatVersion": {
       "type": "integer",
-      "const": 1,
-      "description": "Bundle layout version. A reader that does not recognise this value MUST reject the bundle."
+      "enum": [
+        1,
+        2
+      ],
+      "description": "Bundle layout version. A reader that does not recognise this value MUST reject the bundle. Version 2: a spec's random max is inclusive; version 1 (exclusive max) is converted on import."
     },
     "game": {
       "$ref": "#/$defs/ExportManifestGame"

@@ -218,6 +218,9 @@
         "audio": {
           "$ref": "#/$defs/ExportAudioRef"
         },
+        "sound": {
+          "$ref": "#/$defs/ExportLevelSound"
+        },
         "art": {
           "$ref": "#/$defs/ExportLevelArt"
         },
@@ -317,6 +320,24 @@
         "iconSource",
         "backgroundSource"
       ]
+    },
+    "ExportLevelSound": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/LevelAudioKind"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "loop": {
+          "type": "boolean"
+        }
+      }
     },
     "ExportTag": {
       "type": "object",
@@ -428,7 +449,16 @@
         "autoComplete": {
           "type": "boolean"
         },
+        "quickAction": {
+          "type": "boolean"
+        },
+        "hideUnavail": {
+          "type": "boolean"
+        },
         "handles": {
+          "type": "string"
+        },
+        "slotRsc": {
           "type": "string"
         },
         "destination": {
@@ -436,6 +466,9 @@
         },
         "audio": {
           "$ref": "#/$defs/ExportAudioRef"
+        },
+        "sound": {
+          "$ref": "#/$defs/ExportWorkflowSound"
         },
         "specs": {
           "type": "array",
@@ -459,6 +492,18 @@
         "autoComplete",
         "specs"
       ]
+    },
+    "ExportWorkflowSound": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "type": "string"
+        },
+        "durationSec": {
+          "type": "number"
+        }
+      }
     },
     "ExportWorkflowSpec": {
       "type": "object",
@@ -505,6 +550,9 @@
         "scaleFrom": {
           "type": "string"
         },
+        "outcomeId": {
+          "type": "integer"
+        },
         "ext": {
           "type": "object",
           "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
@@ -517,6 +565,14 @@
         "inventoryScope",
         "specificInventory"
       ]
+    },
+    "LevelAudioKind": {
+      "type": "string",
+      "enum": [
+        "SoundEffect",
+        "Music"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
     },
     "ResourceImgSource": {
       "type": "string",
@@ -561,6 +617,20 @@
         "MenuPlayerInventory",
         "MenuShop",
         "MenuCrafting",
+        "MenuMarket",
+        "MenuBuild",
+        "MenuStartOver",
+        "MenuJournalTabQuests",
+        "MenuJournalTabResearch",
+        "MenuJournalTabAchievements",
+        "MenuJournalTabCollection",
+        "MenuJournalTabStory",
+        "MenuPlayerTabInventory",
+        "MenuPlayerTabCrafting",
+        "MenuPlayerTabSkills",
+        "MenuPlayerTabStats",
+        "MenuShopTabBuy",
+        "MenuShopTabSell",
         "Hours"
       ],
       "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
@@ -573,6 +643,7 @@
         "ReqResearch",
         "ReqGearAttr",
         "ReqCharAttr",
+        "ReqTargetAttr",
         "OutputResource",
         "OutputResourceOnDeath",
         "ConvertInToOutput",
@@ -581,12 +652,14 @@
         "ModCharAttr",
         "ModSkillAttr",
         "ModLocationAttr",
+        "ModStatCarrierAttr",
         "EventTrigger",
         "SendTo",
         "OptionalInputResource",
         "DestroySelf",
         "OutputResourceWeighted",
-        "RscConditionalOutput"
+        "RscConditionalOutput",
+        "DoNothing"
       ],
       "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
     },
@@ -626,7 +699,20 @@
         "LocationInventoryItemLabeled",
         "NextTurn",
         "Menu",
-        "PlayerCrafting"
+        "PlayerCrafting",
+        "Market",
+        "Build",
+        "JournalTabQuests",
+        "JournalTabResearch",
+        "JournalTabAchievements",
+        "JournalTabCollection",
+        "JournalTabStory",
+        "PlayerTabInventory",
+        "PlayerTabCrafting",
+        "PlayerTabSkills",
+        "PlayerTabStats",
+        "ShopTabBuy",
+        "ShopTabSell"
       ],
       "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
     },
@@ -684,6 +770,7 @@
         "EnemyDefeated",
         "PlayerDefeated",
         "CombatMove",
+        "Attack",
         "Flee"
       ],
       "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."

@@ -41,6 +41,9 @@
     "art": {
       "$ref": "#/$defs/ExportArt"
     },
+    "screen": {
+      "$ref": "#/$defs/ExportScreen"
+    },
     "ui": {
       "$ref": "#/$defs/ExportUi"
     },
@@ -70,8 +73,23 @@
         "backgroundStyle": {
           "type": "string"
         },
+        "cutsceneStyle": {
+          "type": "string"
+        },
         "voiceStyle": {
           "type": "string"
+        },
+        "soundStyle": {
+          "type": "string"
+        },
+        "voiceProvider": {
+          "type": "string"
+        },
+        "voices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExportVoiceProfile"
+          }
         }
       }
     },
@@ -87,6 +105,25 @@
         }
       }
     },
+    "ExportCursor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "type": "string"
+        },
+        "hotX": {
+          "type": "integer"
+        },
+        "hotY": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hotX",
+        "hotY"
+      ]
+    },
     "ExportPlayer": {
       "type": "object",
       "additionalProperties": false,
@@ -95,6 +132,25 @@
           "type": "string"
         }
       }
+    },
+    "ExportScreen": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "fit": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ]
     },
     "ExportTheme": {
       "type": "object",
@@ -143,6 +199,18 @@
         },
         "charsPerSecond": {
           "type": "number"
+        },
+        "cursorDefault": {
+          "$ref": "#/$defs/ExportCursor"
+        },
+        "cursorPointer": {
+          "$ref": "#/$defs/ExportCursor"
+        },
+        "cursorHand": {
+          "$ref": "#/$defs/ExportCursor"
+        },
+        "constructionAsset": {
+          "type": "string"
         },
         "ext": {
           "type": "object",
@@ -249,6 +317,50 @@
         "stats",
         "skills"
       ]
+    },
+    "ExportVoiceProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/VoiceSource"
+        },
+        "voiceName": {
+          "type": "string"
+        },
+        "providerVoiceId": {
+          "type": "string"
+        },
+        "libraryVoiceId": {
+          "type": "string"
+        },
+        "libraryOwnerId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "settings": {
+          "type": "object",
+          "description": "Producer-namespaced extension data. The only object in the format with open members; omitted entirely when empty."
+        }
+      },
+      "required": [
+        "provider",
+        "source"
+      ]
+    },
+    "VoiceSource": {
+      "type": "string",
+      "enum": [
+        "BuiltIn",
+        "Library",
+        "Designed"
+      ],
+      "description": "Closed set. Member names are public contract (ADR-OSS-13); a value that is not a declared member fails validation rule V-10."
     }
   }
 }
